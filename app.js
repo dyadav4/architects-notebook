@@ -24,7 +24,7 @@ let pages=0,openChapter=lessons[state.last].c,here,view,param,model=false
 const guide='https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03'
 function topbar(){
  document.documentElement.classList.toggle('dark',!!state.dark)
- $('header').innerHTML=sq('Course outline','menu','menu').replace('square','square mobile')+`<a href="#lesson/${state.last}" class="brand"><img src="mark.svg" alt="">AWS Visualized</a><nav>${[['lesson','Course','book'],['guide','Study guide','layers'],['cases','Case studies','cases'],['practice','Practice','quiz'],['progress','Progress','chart']].map(([k,t,i])=>`<a class="${(view===k||(['start','path','services'].includes(view)&&k==='lesson')||(view==='workshop'&&k==='cases'))?'current':''}" href="#${k}${k==='lesson'?'/'+state.last:''}">${icon(i)}${t}</a>`).join('')}</nav>
+ $('header').innerHTML=sq('Course outline','menu','menu').replace('square','square mobile')+`<a href="#lesson/${state.last}" class="brand"><img src="mark.svg" alt="">Architect’s Notebook</a><nav>${[['lesson','Course','book'],['guide','Study guide','layers'],['cases','Case studies','cases'],['practice','Practice','quiz'],['progress','Progress','chart']].map(([k,t,i])=>`<a class="${(view===k||(['start','path','services'].includes(view)&&k==='lesson')||(view==='workshop'&&k==='cases'))?'current':''}" href="#${k}${k==='lesson'?'/'+state.last:''}">${icon(i)}${t}</a>`).join('')}</nav>
  <button class="push find" data-act="search" aria-label="Search lessons">${icon('search')}<span>Search lessons</span><kbd>⌘ K</kbd></button>${sq('Saved lessons','saved','save')}${sq('Toggle theme','theme',state.dark?'sun':'moon')}`
 }
 function side(reveal=false){
@@ -100,7 +100,7 @@ function progress(){
  const count=Object.keys(state.results).length,correct=bank.filter(q=>isCorrect(q,state.results[q.q])).length
  return `<div class="cap">Your study record</div><h1>Progress</h1><p class="lead">You’ve marked ${state.done.length} of 210 lessons complete. Across recall drills and the scenario assessment, your latest answers are correct on ${correct} of ${count} attempted questions.</p>
  <div class="row wraprow"><a class="btn primary" href="#path">Learning path</a>${btn('Saved lessons','saved','save')}${localReader?btn('Open study guide','read:'+(state.page||45),'book'):'<a class="btn" href="#guide">Study guide</a>'}<a class="btn" href="#practice">Practice</a></div>
- <p class="small">Progress, notes and results stay in this browser at this address. Clearing site data removes them.</p>
+ <p class="small">Progress, notes and results stay in this browser at this address. They do not sync across devices or with another copy of the course. Clearing site data removes them.</p>
  ${revisionPanel()}
  ${levelPanel()}
  ${comparisonSummary()}<a class="btn" href="#guide/compare">Service comparisons</a> <a class="btn" href="#guide/sources">Sources &amp; exam coverage</a> <a href="#workshop" class="btn">Browse workshops by task ${icon('arrow')}</a><h2 class="section">Exam task coverage</h2><p>Each topic has a primary task. Completion tracks your reading. A question covering two tasks appears under both. The overall count includes it once.</p>
@@ -263,7 +263,7 @@ function render(){
  main.innerHTML='<div class="wrap">'+content+'</div>';tick();window.scrollTo(0,0)
  if(view==='guide'&&param==='objectives')$('.objective[open]')?.scrollIntoView({block:'center'})
  if(view==='lesson'&&location.hash.split('/')[2]==='compare')$('#worked')?.scrollIntoView()
- document.title=($('h1')||$('h2')).textContent+' · AWS Visualized'
+ document.title=($('h1')||$('h2')).textContent+' · Architect’s Notebook'
 }
 function toggleList(arr,i){if(arr.includes(i))arr.splice(arr.indexOf(i),1);else arr.push(i)}
 document.addEventListener('click',e=>{

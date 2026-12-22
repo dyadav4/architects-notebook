@@ -74,7 +74,7 @@ function workshopNext(k){
 }
 function pathPage(){
  const first=lessons.find(l=>!state.done.includes(l.id))
- return `<div class="cap">AWS Visualized · SAA-C03</div><h1>Learning path</h1>
+ return `<div class="cap">Architect’s Notebook · SAA-C03</div><h1>Learning path</h1>
  <p class="lead">Start with the college registration portal. Try the question before each chapter. If you get stuck, open the explanation and follow the review link. Then study the lessons with the suggested readings, solve both cases and explain your design.</p>
  <div class="row wraprow"><a class="btn primary" href="#${state.introStep!=null?'start/'+state.introStep:'lesson/'+state.last}">${state.introStep!=null?'Resume basics · Step '+(state.introStep+1):'Resume · '+lessons[state.last].title} →</a>
  <a class="btn" href="#practice/levels">Progressive assessments</a>
